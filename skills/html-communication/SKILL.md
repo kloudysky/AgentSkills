@@ -16,7 +16,7 @@ Do not use it for HTML that ships as part of a product.
 Create on self-contained HTML file, capped at 512 KB
 
 - Write it like a spec, not a landing page: dense, scannable, no hero, decorative chrome, marketing voice, or em dashes.
-- Default to true black (`#000`), white primary text, and drak gray only for secondary surfaces or accents.
+- Default to charcoal (`#141414`), white primary text, and drak gray only for secondary surfaces or accents.
 - Make it mobile-readable with a responsive viewport and no fixed-width layout.
 - Use an inline classic script only when interactivity materially helps. Keep scripted pages useful without JavaScript; the sandbox blocks storage, fetch, workers, frames, forms, and popups.
 - In script-free files, give external links `target="_blank"` and `rel="noopener noreferrer"`. If any script exists, omit `target="_blank"`.
