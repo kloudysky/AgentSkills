@@ -23,7 +23,7 @@ All skills live in `skills/`. Running `./install.sh` symlinks the standard confi
 ### Domain & Platform Skills
 
 - **Clerk** ([clerk/skills](https://github.com/clerk/skills)): `clerk`, `clerk-backend-api`, `clerk-billing`, `clerk-cli`, `clerk-expo`, `clerk-orgs`, `clerk-react-patterns`, `clerk-setup`, `clerk-tanstack-patterns`, `clerk-testing`, `clerk-webhooks`
-- **Convex** ([convex/agent-skills](https://github.com/convex/agent-skills)): `convex-docs`, `convex-verify`, `convex-deploy-guard` (with a local line in step 7)
+- **Convex** ([convex/agent-skills](https://github.com/convex/agent-skills)): `convex-docs`, `convex-verify`, `convex-deploy-guard`
 - **Utility**: `file-upload`, `grilling`, `grill-me`, `handoff`, `html-communication`, `improve-codebase-architecture`, `postplan-read`, `writing-for-agents`
 
 `disabled/` holds skills that are turned off (`unslop`, `clerk-nextjs-patterns`, `clerk-custom-ui`). Move one back into `skills/` to turn it on.
