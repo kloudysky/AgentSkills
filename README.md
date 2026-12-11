@@ -24,7 +24,9 @@ All skills live in `skills/`. Running `./install.sh` symlinks the standard confi
 
 - **Clerk**: `clerk`, `clerk-backend-api`, `clerk-cli`, `clerk-custom-ui`, `clerk-nextjs-patterns`, `clerk-setup`, `clerk-testing`, `clerk-webhooks`
 - **Convex**: `convex-docs`, `convex-verify`, `convex-deploy-guard`
-- **Utility**: `file-upload`, `grilling`, `grill-me`, `handoff`, `html-communication`, `improve-codebase-architecture`, `postplan-read`, `unslop`, `writing-for-agents`
+- **Utility**: `file-upload`, `grilling`, `grill-me`, `handoff`, `html-communication`, `improve-codebase-architecture`, `postplan-read`, `writing-for-agents`
+
+`disabled/` holds skills that are turned off (`unslop`). Move one back into `skills/` to turn it on.
 
 ## Supported Agents & Locations
 
