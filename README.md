@@ -22,11 +22,11 @@ All skills live in `skills/`. Running `./install.sh` symlinks the standard confi
 
 ### Domain & Platform Skills
 
-- **Clerk**: `clerk`, `clerk-backend-api`, `clerk-cli`, `clerk-custom-ui`, `clerk-nextjs-patterns`, `clerk-setup`, `clerk-testing`, `clerk-webhooks`
-- **Convex**: `convex-docs`, `convex-verify`, `convex-deploy-guard`
+- **Clerk** ([clerk/skills](https://github.com/clerk/skills)): `clerk`, `clerk-backend-api`, `clerk-billing`, `clerk-cli`, `clerk-expo`, `clerk-orgs`, `clerk-react-patterns`, `clerk-setup`, `clerk-tanstack-patterns`, `clerk-testing`, `clerk-webhooks`
+- **Convex** ([convex/agent-skills](https://github.com/convex/agent-skills)): `convex-docs`, `convex-verify`, `convex-deploy-guard` (with a local line in step 7)
 - **Utility**: `file-upload`, `grilling`, `grill-me`, `handoff`, `html-communication`, `improve-codebase-architecture`, `postplan-read`, `writing-for-agents`
 
-`disabled/` holds skills that are turned off (`unslop`). Move one back into `skills/` to turn it on.
+`disabled/` holds skills that are turned off (`unslop`, `clerk-nextjs-patterns`, `clerk-custom-ui`). Move one back into `skills/` to turn it on.
 
 ## Supported Agents & Locations
 
@@ -69,6 +69,10 @@ Because each agent directory is a symlink directly into this repository:
 ## Staying Current with tstack
 
 `sync-tstack.sh` runs daily on one machine (cloud-ubuntu, 5:15 AM Chicago). It applies upstream changes under `skills/` from [tstack](https://github.com/t3dotgg/tstack) and pushes them straight to `main`, with no review. Local edits to those skills are kept through a 3-way merge. On a conflict it applies nothing and retries the next day, so check `~/.local/state/tstack-sync/cron.log` there if updates stop. Other machines get the changes through `./sync.sh`.
+
+## Staying Current with Clerk and Convex
+
+`sync-upstream.sh <name> <url> '<glob>'` does the same for a vendor's skills, recording the last commit applied in `<name>.rev`. Only skills already in `skills/` that match the glob follow upstream: one moved to `disabled/` stays off, and a new upstream skill is added by hand. The same cron runs it for `clerk` (`clerk*`, 5:25 AM) and `convex` (`convex-*`, 5:35 AM).
 
 ## Adding a New Skill
 
