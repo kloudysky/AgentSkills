@@ -13,15 +13,29 @@ Do not use it for HTML that ships as part of a product.
 
 ## Document
 
-Create on self-contained HTML file, capped at 512 KB
+Create one self-contained HTML file, capped at 512 KB
 
 - Write it like a spec, not a landing page: dense, scannable, no hero, decorative chrome, marketing voice, or em dashes.
-- Default to charcoal (`#141414`), white primary text, and drak gray only for secondary surfaces or accents.
+- Where the document rests on a choice, show the trade-off: what was picked, what it gives up, and what else was weighed. Include the boldest option considered and why it was or was not taken. Leave this out when there was no real alternative.
+- Default to charcoal (`#141414`), white primary text, and dark gray only for secondary surfaces or accents.
 - Make it mobile-readable with a responsive viewport and no fixed-width layout.
 - Use an inline classic script only when interactivity materially helps. Keep scripted pages useful without JavaScript; the sandbox blocks storage, fetch, workers, frames, forms, and popups.
 - In script-free files, give external links `target="_blank"` and `rel="noopener noreferrer"`. If any script exists, omit `target="_blank"`.
 
 Never include external or module scripts, inline event handlers, `javascript:` URLs, forms, frames, embeds, objects, applets, meta refresh, linked stylesheets, secrets, private URLs, or local filesystem paths.
+
+## Plans
+
+A plan is for deciding. Its reader is Cloud, who sets direction and leaves the build to the agent.
+
+- Open with the outcome: what will be true when this is done.
+- Then the decisions Cloud owes. Give each what it takes to decide on the spot: the options, what each costs or risks, and your recommendation with its reason.
+- Then the approach at the level Cloud steers: the steps in order, each saying what changes for the product. Go deeper on a step only where the detail changes a decision.
+- Then the choices already made in the approach, each with its trade-off as above.
+- Say what is left out, and why.
+- What you gathered to get here (findings, tables, file-level steps) goes on a second page, linked where the plan leans on it.
+
+Length follows the decisions: one easy call is a few lines, three hard calls run longer. Read it as Cloud before publishing: every decision can be answered from the plan alone.
 
 ## UI Mocks
 
@@ -41,4 +55,4 @@ Cloud has given standing permission to upload every artifact created or updated 
 
 If validation fails, fix the markup and retry. If a scripted upload needs authentication, ask the user to run `npx postplan auth login`, then retry without removing the requested interactivity.
 
-Never open a browser or claim the document is hosted before uplaod succeeds. Do not verify in a browser unless the user asks.
+Never open a browser or claim the document is hosted before upload succeeds. Do not verify in a browser unless the user asks.

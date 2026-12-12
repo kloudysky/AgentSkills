@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Symlinks global skills directories across Claude, Codex, Antigravity, and Grok
-# to this repository's skills/ directory so every agent and machine shares one set
-# of global skills.
+# to this repository's skills/ directory, and each agent's global rules file to
+# global/AGENTS.md, so every agent and machine shares one set of skills and rules.
 #
-# Safe to re-run; backs up any existing real directories before symlinking.
+# Safe to re-run; backs up any existing real file or directory before symlinking.
 set -euo pipefail
 
 REPO_SKILLS="$(cd "$(dirname "$0")/skills" && pwd)"
+REPO_RULES="$(cd "$(dirname "$0")/global" && pwd)/AGENTS.md"
 
 echo "=== Installing AgentSkills ==="
 echo "Source: $REPO_SKILLS"
@@ -30,8 +31,10 @@ TARGETS=(
   "$HOME/.gemini/antigravity/skills"
 )
 
+# link_target <target> [source]: source defaults to the skills directory.
 link_target() {
   local target="$1"
+  local source="${2:-$REPO_SKILLS}"
   local parent
   parent="$(dirname "$target")"
 
@@ -40,24 +43,36 @@ link_target() {
   if [ -L "$target" ]; then
     local current_link
     current_link="$(readlink "$target")"
-    if [ "$current_link" = "$REPO_SKILLS" ]; then
-      echo "  [OK] Already linked: $target -> $REPO_SKILLS"
+    if [ "$current_link" = "$source" ]; then
+      echo "  [OK] Already linked: $target -> $source"
       return 0
     fi
     echo "  [UPDATE] Updating symlink: $target (was $current_link)"
     rm "$target"
-  elif [ -d "$target" ]; then
+  elif [ -e "$target" ]; then
     local backup="${target}.backup.$(date +%Y%m%d%H%M%S)"
     mv "$target" "$backup"
-    echo "  [BACKUP] Backed up existing directory to $backup"
+    echo "  [BACKUP] Backed up existing $target to $backup"
   fi
 
-  ln -s "$REPO_SKILLS" "$target"
-  echo "  [LINKED] $target -> $REPO_SKILLS"
+  ln -s "$source" "$target"
+  echo "  [LINKED] $target -> $source"
 }
 
 for target in "${TARGETS[@]}"; do
   link_target "$target"
+done
+
+# Each agent's global rules file, linked to the one shared file.
+RULES_TARGETS=(
+  "$HOME/.claude/CLAUDE.md"   # Claude Code
+  "$HOME/.codex/AGENTS.md"    # OpenAI Codex
+  "$HOME/.grok/AGENTS.md"     # xAI Grok
+  "$HOME/.gemini/GEMINI.md"   # Google Antigravity & Gemini CLI
+)
+
+for target in "${RULES_TARGETS[@]}"; do
+  link_target "$target" "$REPO_RULES"
 done
 
 # Handle ~/.codex/skills specially:

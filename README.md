@@ -4,6 +4,8 @@ Global agent skills shared across **Claude Code**, **OpenAI Codex**, **Google An
 
 All skills live in `skills/`. Running `./install.sh` symlinks the standard configuration directories for each supported agent environment to `skills/`, providing a single source of truth across all tools and machines.
 
+The global rules every agent reads live in `global/AGENTS.md`, linked the same way.
+
 ## Skills
 
 ### T-Stack Autonomous Engineering Skills ([tstack](https://github.com/t3dotgg/tstack))
@@ -37,6 +39,19 @@ All skills live in `skills/`. Running `./install.sh` symlinks the standard confi
 | **Google Antigravity** | `~/.agents/skills`, `~/.gemini/skills`, `~/.gemini/antigravity-cli/skills`, `~/.gemini/config/skills`, `~/.gemini/antigravity/skills` |
 | **xAI Grok** | `~/.agents/skills`, `~/.grok/skills`, `~/.claude/skills` |
 
+## Global Rules
+
+`global/AGENTS.md` is the one file of working agreements for every agent. `./install.sh` links each agent's own global rules file to it, so a rule is edited in one place.
+
+| Agent | Global Rules File Linked |
+| :--- | :--- |
+| **Claude Code** | `~/.claude/CLAUDE.md` |
+| **OpenAI Codex** | `~/.codex/AGENTS.md` |
+| **xAI Grok** | `~/.grok/AGENTS.md` |
+| **Google Antigravity & Gemini CLI** | `~/.gemini/GEMINI.md` |
+
+Keep it under 10,000 characters: Grok reads no further than that in a rules file.
+
 ## Quick Start on Any Machine (Mac or Linux)
 
 ```bash
@@ -46,9 +61,9 @@ cd ~/Code/AgentSkills
 ```
 
 The installer:
-- Symlinks all agent paths directly to `skills/`.
+- Symlinks all agent paths directly to `skills/`, and each agent's global rules file to `global/AGENTS.md`.
 - Preserves existing system skills (such as `~/.codex/skills/.system`).
-- Backs up any existing real directories (`.backup.<timestamp>`), never overwriting uncommitted local files.
+- Backs up any existing real file or directory (`.backup.<timestamp>`), never overwriting uncommitted local files.
 
 ## Keeping Machines in Sync
 
