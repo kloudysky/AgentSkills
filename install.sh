@@ -70,6 +70,13 @@ elif [ -d "$CODEX_TARGET" ]; then
   if [ -d "$CODEX_TARGET/.system" ]; then
     echo "  [PRESERVED] $CODEX_TARGET/.system preserved."
     echo "  Codex discovers all repo skills via $HOME/.agents/skills."
+    # Drop links to skills that left skills/ (moved to disabled/ or deleted).
+    for link in "$CODEX_TARGET"/*; do
+      if [ -L "$link" ] && [ ! -e "$link" ] && [[ "$(readlink "$link")" == "$REPO_SKILLS"/* ]]; then
+        rm "$link"
+        echo "    [UNLINKED] $link (skill no longer in skills/)"
+      fi
+    done
     # Also link individual skills into ~/.codex/skills if not present
     for skill_path in "$REPO_SKILLS"/*; do
       if [ -d "$skill_path" ]; then
